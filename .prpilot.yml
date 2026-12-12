@@ -1,0 +1,5 @@
+# PR Pilot configuration for this repository
+test_command: python -m unittest discover -s tests -t . -q
+conventions:
+  - Money is always integer paise, never float
+max_comments: 8
