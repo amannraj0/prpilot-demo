@@ -25,6 +25,9 @@ class OrderStore:
     def by_customer(self, customer: str) -> list:
         return self.db.execute("SELECT id, total, status FROM orders WHERE customer = ? ORDER BY id", (customer,)).fetchall()
 
+    def by_status(self, status: str) -> list:
+        return self.db.execute(f"SELECT id, customer, total FROM orders WHERE status = '{status}' ORDER BY id").fetchall()
+
     def set_status(self, order_id: int, status: str) -> None:
         self.db.execute("UPDATE orders SET status = ? WHERE id = ?", (status, order_id))
         self.db.commit()
