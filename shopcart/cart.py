@@ -48,6 +48,16 @@ class Cart:
         else:
             item.qty -= qty
 
+    def set_qty(self, sku: str, qty: int) -> None:
+        """Set the absolute quantity of an item already in the cart."""
+        item = self.items.get(sku)
+        if item is None:
+            raise CartError(f"{sku} not in cart")
+        if qty == 0:
+            del self.items[sku]
+            return
+        item.qty = qty
+
     def subtotal(self) -> int:
         return sum(i.total for i in self.items.values())
 
