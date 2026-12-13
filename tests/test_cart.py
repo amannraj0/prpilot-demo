@@ -35,6 +35,10 @@ class CartTest(unittest.TestCase):
         self.cart.remove("TEA")
         self.assertNotIn("TEA", self.cart.items)
 
+    def test_by_category(self):
+        names = [p.sku for p in self.cart.catalog.by_category("kitchen")]
+        self.assertEqual(names, ["MUG", "KETTLE"])
+
     def test_carts_are_independent(self):
         other = Cart(sample_catalog())
         self.cart.add("TEA")
